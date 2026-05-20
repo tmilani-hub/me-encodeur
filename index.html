@@ -1,0 +1,128 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>JS Bin</title>
+	</head>
+	<body>
+		<form>
+			<input required name="text" type="text" placeholder="type somthing" />
+			<input
+				required
+				name="num"
+				type="number"
+				placeholder="choose"
+				max="25"
+				min="0"
+			/>
+			<h2></h2>
+		</form>
+		<script>
+			const abc = [
+				"a",
+				"b",
+				"c",
+				"d",
+				"e",
+				"f",
+				"g",
+				"h",
+				"i",
+				"j",
+				"k",
+				"l",
+				"n",
+				"m",
+				"o",
+				"p",
+				"q",
+				"r",
+				"s",
+				"t",
+				"u",
+				"v",
+				"w",
+				"x",
+				"y",
+				"z",
+			];
+			const ABC = [
+				"A",
+				"B",
+				"C",
+				"D",
+				"E",
+				"F",
+				"G",
+				"H",
+				"I",
+				"J",
+				"K",
+				"L",
+				"N",
+				"M",
+				"O",
+				"P",
+				"Q",
+				"R",
+				"S",
+				"T",
+				"U",
+				"V",
+				"W",
+				"X",
+				"Y",
+				"Z",
+			];
+
+			const form = document.querySelector("form");
+			const h2 = document.querySelector("h2");
+
+			form.addEventListener("input", (e) => {
+				e.preventDefault();
+				let formDATA = new FormData(form);
+				let text = formDATA.get("text");
+				let num = formDATA.get("num");
+				let code = encodeur(text, parseInt(num));
+				h2.textContent = code;
+			});
+
+			function encodeur(text, base) {
+				let encode = "";
+				for (let i = 0; i < text.length; i++) {
+					for (let j = 0; j < abc.length; j++) {
+						if (abc[j] == text[i]) {
+							if (j + base < abc.length) {
+								encode += abc[j + base];
+								break;
+							} else {
+								for (let o = 0; o < abc.length; o++) {
+									if (j + o == abc.length) {
+										encode += abc[base - o];
+										break;
+									}
+								}
+								break;
+							}
+						} else if (ABC[j] == text[i]) {
+							if (j + base < ABC.length) {
+								encode += ABC[j + base];
+								break;
+							} else {
+								for (let o = 0; o < abc.length; o++) {
+									if (j + o == ABC.length) {
+										encode += ABC[base - o];
+										break;
+									}
+								}
+								break;
+							}
+						}
+					}
+				}
+				return encode;
+			}
+		</script>
+	</body>
+</html>
